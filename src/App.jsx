@@ -1,7 +1,8 @@
 import DaftarNama from './components/DaftarNama'
+import Kartu from './components/Kartu'
 import Tombol from './components/Tombol'
 
-const daftarNama = ['Budi Santoso', 'Siti Aminah', 'Agus Pratama', 'Dewi Lestari', 'Rudi Hartono']
+const daftarNama = ['Rian', 'Firnanda', 'Irsyadani']
 
 export default function App() {
   function tampilkanSapaan() {
@@ -9,21 +10,19 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-800">
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto max-w-4xl px-4 py-3 text-lg font-semibold">UKOMBKD</div>
-      </header>
+    <div className="relative min-h-screen overflow-hidden bg-linear-to-br from-sky-200 via-indigo-200 to-pink-200 px-4 py-12 text-slate-800">
+      <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-sky-400/50 blur-3xl" />
+      <div className="pointer-events-none absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-fuchsia-400/40 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/4 h-96 w-96 rounded-full bg-cyan-300/50 blur-3xl" />
 
-      <main className="mx-auto max-w-4xl space-y-8 px-4 py-8">
-        <section>
-          <h1 className="mb-3 text-2xl font-semibold">Daftar Nama</h1>
+      <main className="relative mx-auto flex max-w-md flex-col gap-6">
+        <Kartu judul="Daftar Nama">
           <DaftarNama nama={daftarNama} />
-        </section>
+        </Kartu>
 
-        <section>
-          <h2 className="mb-3 text-xl font-semibold">Tombol</h2>
+        <Kartu judul="Tombol">
           <Tombol onClick={tampilkanSapaan}>Klik di sini</Tombol>
-        </section>
+        </Kartu>
       </main>
     </div>
   )
