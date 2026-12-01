@@ -1,7 +1,7 @@
 export default function Kartu({ judul, children }) {
   return (
-    <section className="rounded-3xl border border-white/50 bg-white/30 p-6 shadow-xl shadow-indigo-900/10 backdrop-blur-2xl">
-      <h2 className="mb-4 text-xl font-semibold tracking-tight">{judul}</h2>
+    <section className="rounded border border-gray-300 bg-white p-5">
+      <h2 className="mb-3 text-lg font-semibold">{judul}</h2>
       {children}
     </section>
   )

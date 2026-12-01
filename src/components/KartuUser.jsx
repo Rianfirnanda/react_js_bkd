@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import Kartu from './Kartu'
 
-const kolomInput =
-  'w-full rounded-xl border border-white/50 bg-white/40 px-3 py-2 text-sm outline-none backdrop-blur focus:ring-2 focus:ring-sky-400'
+const kolomInput = 'w-full rounded border border-gray-300 px-3 py-2 text-sm'
 
 export default function KartuUser() {
   const [user, setUser] = useState({ nama: 'Rian Firnanda', email: 'rian@example.com' })
@@ -11,22 +10,22 @@ export default function KartuUser() {
 
   return (
     <Kartu judul="Profil User">
-      <div className="mb-4 rounded-2xl bg-white/30 px-4 py-3">
-        <p className="font-semibold">{user.nama}</p>
-        <p className="text-sm text-slate-600">{user.email}</p>
-      </div>
+      <p>
+        <strong>Nama:</strong> {user.nama}
+      </p>
+      <p className="mb-4">
+        <strong>Email:</strong> {user.email}
+      </p>
 
-      <div className="space-y-3">
-        <label className="block text-sm">
-          <span className="mb-1 block text-slate-600">Nama</span>
-          <input type="text" value={user.nama} onChange={ubah('nama')} className={kolomInput} />
-        </label>
+      <label className="mb-3 block text-sm">
+        <span className="mb-1 block">Nama</span>
+        <input type="text" value={user.nama} onChange={ubah('nama')} className={kolomInput} />
+      </label>
 
-        <label className="block text-sm">
-          <span className="mb-1 block text-slate-600">Email</span>
-          <input type="email" value={user.email} onChange={ubah('email')} className={kolomInput} />
-        </label>
-      </div>
+      <label className="block text-sm">
+        <span className="mb-1 block">Email</span>
+        <input type="email" value={user.email} onChange={ubah('email')} className={kolomInput} />
+      </label>
     </Kartu>
   )
 }
