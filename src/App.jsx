@@ -1,14 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Badge from './components/Badge'
 import DaftarNama from './components/DaftarNama'
 import Kartu from './components/Kartu'
 import KartuUser from './components/KartuUser'
+import Sapaan from './components/Sapaan'
 import Tombol from './components/Tombol'
 
 const daftarNama = ['Rian', 'Firnanda', 'Irsyadani']
+const namaUser = 'Rian Firnanda'
 
 export default function App() {
   const [isLogin, setIsLogin] = useState(false)
+
+  useEffect(() => {
+    document.title = 'Latihan React'
+  }, [])
 
   function tampilkanSapaan() {
     alert('hello react')
@@ -34,6 +40,10 @@ export default function App() {
         </Kartu>
 
         <KartuUser />
+
+        <Kartu judul="Sapaan">
+          <Sapaan nama={namaUser} />
+        </Kartu>
       </main>
     </div>
   )
