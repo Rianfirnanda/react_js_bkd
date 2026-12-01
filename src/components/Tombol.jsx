@@ -1,6 +1,9 @@
 export default function Tombol({ children, onClick }) {
   return (
-    <button onClick={onClick} className="rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700">
+    <button
+      onClick={onClick}
+      className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+    >
       {children}
     </button>
   )

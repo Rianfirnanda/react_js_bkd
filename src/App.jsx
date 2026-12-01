@@ -15,8 +15,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 px-4 py-8 text-gray-900">
-      <main className="mx-auto max-w-xl space-y-4">
+    <div className="min-h-screen bg-gray-50 px-4 py-10 text-gray-900 antialiased">
+      <main className="mx-auto max-w-xl space-y-5">
         <Kartu judul="Daftar Nama">
           <DaftarNama nama={daftarNama} />
         </Kartu>
@@ -30,7 +30,7 @@ export default function App() {
             <Badge isLogin={isLogin} />
             <Tombol onClick={() => setIsLogin(!isLogin)}>{isLogin ? 'Keluar' : 'Masuk'}</Tombol>
           </div>
-          {isLogin && <p className="mt-3 text-sm">Selamat datang kembali!</p>}
+          {isLogin && <p className="mt-4 text-sm text-gray-600">Selamat datang kembali!</p>}
         </Kartu>
 
         <KartuUser />
