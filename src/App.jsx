@@ -1,10 +1,15 @@
+import { useState } from 'react'
+import Badge from './components/Badge'
 import DaftarNama from './components/DaftarNama'
 import Kartu from './components/Kartu'
+import KartuUser from './components/KartuUser'
 import Tombol from './components/Tombol'
 
 const daftarNama = ['Rian', 'Firnanda', 'Irsyadani']
 
 export default function App() {
+  const [isLogin, setIsLogin] = useState(false)
+
   function tampilkanSapaan() {
     alert('hello react')
   }
@@ -23,6 +28,16 @@ export default function App() {
         <Kartu judul="Tombol">
           <Tombol onClick={tampilkanSapaan}>Klik di sini</Tombol>
         </Kartu>
+
+        <Kartu judul="Status Login">
+          <div className="flex items-center gap-4">
+            <Badge isLogin={isLogin} />
+            <Tombol onClick={() => setIsLogin(!isLogin)}>{isLogin ? 'Keluar' : 'Masuk'}</Tombol>
+          </div>
+          {isLogin && <p className="mt-4 text-sm text-slate-600">Selamat datang kembali!</p>}
+        </Kartu>
+
+        <KartuUser />
       </main>
     </div>
   )
